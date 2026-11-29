@@ -23,7 +23,7 @@ alter table public.showcase_projects
   add column if not exists academic_track text;
 
 update public.settings
-set value = '{"name":"Innovation Hub","org":"University of Zimbabwe","timezone":"Africa/Harare","institution":"University of Zimbabwe","campus":"Main Campus","country":"Zimbabwe"}'::jsonb,
+set value = value || '{"name":"Innovation Hub","org":"University of Zimbabwe","timezone":"Africa/Harare","institution":"University of Zimbabwe","campus":"Main Campus","country":"Zimbabwe"}'::jsonb,
     updated_at = now()
 where key = 'hub';
 

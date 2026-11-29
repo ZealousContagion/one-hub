@@ -30,17 +30,16 @@ if (!allowDemoSeed || !allowedProjectRef) {
   process.exit(1);
 }
 
-let seedProjectRef;
 try {
-  seedProjectRef = new URL(url).hostname.split(".")[0];
+  const seedUrl = new URL(url);
+  if (
+    seedUrl.protocol !== "https:" ||
+    seedUrl.hostname !== `${allowedProjectRef}.supabase.co`
+  ) {
+    throw new Error("unexpected_host");
+  }
 } catch {
   console.error("\nInvalid NEXT_PUBLIC_SUPABASE_URL.");
-  process.exit(1);
-}
-if (seedProjectRef !== allowedProjectRef) {
-  console.error(
-    `\nRefusing to seed: ${url} does not match allowed staging project ref ${allowedProjectRef}.`,
-  );
   process.exit(1);
 }
 
