@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { requireAdmin } from "@/lib/auth";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
 import { slugify } from "@/lib/utils";
 
@@ -22,6 +23,7 @@ function serviceClient() {
 }
 
 export async function createUser(formData: FormData) {
+  await requireAdmin();
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const fullName = String(formData.get("full_name") ?? "").trim();
   const role = String(formData.get("role") ?? "student");
@@ -58,6 +60,7 @@ export async function createUser(formData: FormData) {
 }
 
 export async function updateRole(formData: FormData) {
+  await requireAdmin();
   const userId = String(formData.get("user_id") ?? "");
   const role = String(formData.get("role") ?? "");
   if (!["admin", "staff", "student", "visitor"].includes(role)) fail("/admin/people", "Invalid role");
@@ -71,6 +74,7 @@ export async function updateRole(formData: FormData) {
 }
 
 export async function toggleBlock(formData: FormData) {
+  await requireAdmin();
   const userId = String(formData.get("user_id") ?? "");
   const blocked = String(formData.get("blocked") ?? "0") === "1";
 
@@ -86,6 +90,7 @@ export async function toggleBlock(formData: FormData) {
 }
 
 export async function resetUserPassword(formData: FormData) {
+  await requireAdmin();
   const userId = String(formData.get("user_id") ?? "");
   const password = String(formData.get("password") ?? "");
 
@@ -100,6 +105,7 @@ export async function resetUserPassword(formData: FormData) {
 }
 
 export async function saveSpace(formData: FormData) {
+  await requireAdmin();
   const id = String(formData.get("id") ?? "");
   const name = String(formData.get("name") ?? "").trim();
   const kind = String(formData.get("kind") ?? "room");
@@ -139,6 +145,7 @@ export async function saveSpace(formData: FormData) {
 }
 
 export async function reviewProject(formData: FormData) {
+  await requireAdmin();
   const projectId = String(formData.get("project_id") ?? "");
   const decision = String(formData.get("decision") ?? "");
   const reason = String(formData.get("reason") ?? "");

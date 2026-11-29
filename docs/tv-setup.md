@@ -22,13 +22,15 @@ Restart the server after changing it.
 
 ## 2. Open the display link
 
-Sign in as an admin and go to **Admin → TV**. The page shows the full link:
+Sign in as an admin and go to **Admin → TV**. The page shows the secure activation link:
 
 ```
-https://your-domain/tv?key=8f3c1d9a7b2e4f6c0a5d8e1b3c7f9a2d
+https://your-domain/tv/access?key=8f3c1d9a7b2e4f6c0a5d8e1b3c7f9a2d
 ```
 
-Open that on the TV browser or an HDMI stick.
+Open that on the TV browser or an HDMI stick. The activation request validates the
+key once, stores it in an HttpOnly cookie, and redirects to `/tv`. The key is not
+included in subsequent TV feed requests or the browser history.
 
 Without a valid key the screen shows **Display not authorised** and no data.
 

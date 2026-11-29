@@ -80,7 +80,7 @@ const STATE_LABEL: Record<string, string> = {
   wfh: "Working from home",
 };
 
-export function TvDisplay({ token }: { token: string }) {
+export function TvDisplay() {
   const [feed, setFeed] = useState<Feed | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [clock, setClock] = useState<string>("");
@@ -88,7 +88,7 @@ export function TvDisplay({ token }: { token: string }) {
 
   const load = useCallback(async () => {
     try {
-      const response = await fetch(`/api/tv/feed?key=${encodeURIComponent(token)}`, {
+      const response = await fetch("/api/tv/feed", {
         cache: "no-store",
       });
       if (response.status === 401) {
@@ -105,7 +105,7 @@ export function TvDisplay({ token }: { token: string }) {
     } catch {
       setError("reconnecting");
     }
-  }, [token]);
+  }, []);
 
   useEffect(() => {
     // Defer the first fetch by a tick so the effect body itself never calls
@@ -293,7 +293,7 @@ export function TvDisplay({ token }: { token: string }) {
         <h1 className="text-2xl font-semibold">Display not authorised</h1>
         <p className="max-w-md text-sm text-white/60">
           This screen needs a valid device key. Add one in Admin → Display, then open
-          <code className="mx-1 rounded bg-white/10 px-1.5 py-0.5">/tv?key=…</code>.
+          <code className="mx-1 rounded bg-white/10 px-1.5 py-0.5">/tv/access?key=…</code>.
         </p>
       </main>
     );

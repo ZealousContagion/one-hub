@@ -183,7 +183,9 @@ export default async function AssetsPage({
                       </Badge>
                     ) : asset.status === "on_loan" ? (
                       <Badge tone="gold">
-                        Due {formatDate(loan!.due_at)} {formatTime(loan!.due_at)}
+                        {loan
+                          ? `Due ${formatDate(loan.due_at)} ${formatTime(loan.due_at)}`
+                          : "On loan"}
                       </Badge>
                     ) : asset.status === "available" ? (
                       <Badge tone="green">Available</Badge>

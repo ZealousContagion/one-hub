@@ -10,7 +10,7 @@ export const metadata = { title: "Hub TV" };
 export default async function DisplayPage() {
   await requireAdmin();
   const token = process.env.TV_DEVICE_TOKEN;
-  const url = token ? `${APP_URL}/tv?key=${token}` : null;
+  const url = token ? `${APP_URL}/tv/access?key=${encodeURIComponent(token)}` : null;
 
   return (
     <div>
