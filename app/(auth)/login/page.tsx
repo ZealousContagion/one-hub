@@ -27,7 +27,7 @@ export default async function LoginPage({
       <LoginForm next={next ?? "/"} />
 
       <div className="mt-4 flex items-center justify-between text-xs">
-        <Link href="/forgot-password" className="font-medium text-hub-green hover:underline">
+        <Link href="/forgot-password" className="font-medium text-hub-blue hover:underline">
           Forgot password?
         </Link>
         <Link href="/showcase" className="text-muted hover:text-ink">

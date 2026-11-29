@@ -80,7 +80,7 @@ export default async function ShowcasePage({
             name="q"
             defaultValue={search}
             placeholder="Search projects or teams"
-            className="w-full rounded-[var(--radius-control)] border border-line bg-surface py-2.5 pl-9 pr-3 text-sm placeholder:text-muted/70 focus:border-hub-green focus:outline-none focus:ring-2 focus:ring-hub-green/20"
+            className="w-full rounded-[var(--radius-control)] border border-line bg-surface py-2.5 pl-9 pr-3 text-sm placeholder:text-muted/70 focus:border-hub-blue focus:outline-none focus:ring-2 focus:ring-hub-blue/20"
           />
         </div>
         {category && <input type="hidden" name="category" value={category} />}
@@ -98,7 +98,7 @@ export default async function ShowcasePage({
         </select>
         <button
           type="submit"
-          className="rounded-[var(--radius-control)] bg-hub-green px-4 py-2.5 text-sm font-medium text-white"
+          className="rounded-[var(--radius-control)] bg-hub-blue px-4 py-2.5 text-sm font-medium text-white"
         >
           Filter
         </button>
@@ -117,7 +117,7 @@ export default async function ShowcasePage({
               href={`/showcase${params.toString() ? `?${params.toString()}` : ""}`}
               className={
                 active
-                  ? "shrink-0 rounded-full bg-hub-green px-3.5 py-2 text-xs font-medium text-white"
+                  ? "shrink-0 rounded-full bg-hub-blue px-3.5 py-2 text-xs font-medium text-white"
                   : "shrink-0 rounded-full border border-line bg-surface px-3.5 py-2 text-xs font-medium text-muted hover:text-ink"
               }
             >
@@ -148,7 +148,7 @@ export default async function ShowcasePage({
               href={`/showcase/${project.id}`}
               className="group overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface transition-shadow hover:shadow-md"
             >
-              <div className="flex h-40 items-center justify-center overflow-hidden bg-hub-green-soft">
+              <div className="flex h-40 items-center justify-center overflow-hidden bg-hub-blue-soft">
                 {project.media_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -157,7 +157,7 @@ export default async function ShowcasePage({
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <span className="text-3xl font-semibold text-hub-green/40">
+                  <span className="text-3xl font-semibold text-hub-blue/40">
                     {project.title.slice(0, 2).toUpperCase()}
                   </span>
                 )}
@@ -168,7 +168,7 @@ export default async function ShowcasePage({
                   <Badge>{project.year}</Badge>
                   {project.featured && <Badge tone="gold">Featured</Badge>}
                 </div>
-                <p className="mt-2 line-clamp-2 text-sm font-semibold text-ink group-hover:text-hub-green">
+                <p className="mt-2 line-clamp-2 text-sm font-semibold text-ink group-hover:text-hub-blue">
                   {project.title}
                 </p>
                 <p className="mt-0.5 text-xs text-muted">{project.team_name}</p>

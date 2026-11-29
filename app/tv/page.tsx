@@ -17,7 +17,7 @@ export default async function TvPage({
 
   if (!key) {
     return (
-      <main className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-hub-green-dark px-6 text-center text-white">
+      <main className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-hub-blue-dark px-6 text-center text-white">
         <KeyRound className="h-10 w-10 text-hub-gold" />
         <h1 className="text-2xl font-semibold">Hub display</h1>
         <p className="max-w-md text-sm leading-relaxed text-white/65">

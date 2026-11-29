@@ -36,7 +36,7 @@ export default async function DisplayPage() {
           <CardHeader title="Display link" subtitle="Open this on the TV browser" />
           <div className="space-y-3 px-4 py-4 sm:px-5">
             <div className="flex items-start gap-3 rounded-[var(--radius-control)] bg-canvas p-3">
-              <MonitorPlay className="mt-0.5 h-4 w-4 shrink-0 text-hub-green" />
+              <MonitorPlay className="mt-0.5 h-4 w-4 shrink-0 text-hub-blue" />
               <code className="break-all font-mono text-[11px] text-ink">{url}</code>
             </div>
             <ol className="list-decimal space-y-1 pl-5 text-xs text-muted">

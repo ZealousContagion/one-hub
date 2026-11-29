@@ -70,7 +70,7 @@ export default async function AuditPage({
           href="/admin/audit"
           className={
             !entity
-              ? "rounded-full bg-hub-green px-3 py-1.5 text-xs font-medium text-white"
+              ? "rounded-full bg-hub-blue px-3 py-1.5 text-xs font-medium text-white"
               : "rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted"
           }
         >
@@ -82,7 +82,7 @@ export default async function AuditPage({
             href={`/admin/audit?entity=${item}`}
             className={
               entity === item
-                ? "rounded-full bg-hub-green px-3 py-1.5 text-xs font-medium text-white"
+                ? "rounded-full bg-hub-blue px-3 py-1.5 text-xs font-medium text-white"
                 : "rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted hover:text-ink"
             }
           >

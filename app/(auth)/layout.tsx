@@ -9,14 +9,14 @@ export default function AuthLayout({
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[1.05fr_1fr]">
       {/* Brand panel */}
-      <div className="relative hidden overflow-hidden bg-hub-green p-10 text-white lg:flex lg:flex-col">
+      <div className="relative hidden overflow-hidden bg-hub-blue p-10 text-white lg:flex lg:flex-col">
         <div
           aria-hidden
           className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full border-[28px] border-hub-gold/25"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-hub-green-dark"
+          className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-hub-blue-dark"
         />
 
         <div className="relative flex items-center gap-3">

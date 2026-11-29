@@ -1,26 +1,21 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-/**
- * Hub mark. Gold ring around a green core: reads correctly at 24px in the
- * header and at 400px on a poster.
- */
 export function Logo({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 48 48"
+    <span
+      className={cn("relative block h-9 w-9 shrink-0", className)}
       role="img"
-      aria-label="Innovation Hub"
-      className={cn("h-9 w-9", className)}
+      aria-label="University of Zimbabwe crest"
     >
-      <circle cx="24" cy="24" r="22" fill="#0B6E4F" />
-      <circle cx="24" cy="24" r="15.5" fill="none" stroke="#C9A227" strokeWidth="3" />
-      <path
-        d="M24 14v20M14 24h20"
-        stroke="#C9A227"
-        strokeWidth="3"
-        strokeLinecap="round"
+      <Image
+        src="/university-of-zimbabwe-logo.png"
+        alt=""
+        fill
+        sizes="48px"
+        className="object-contain"
       />
-    </svg>
+    </span>
   );
 }
 

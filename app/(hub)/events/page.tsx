@@ -120,7 +120,7 @@ export default async function EventsPage({
             href={`/events?tab=${item.key}`}
             className={
               tab === item.key
-                ? "rounded-full bg-hub-green px-3.5 py-2 text-xs font-medium text-white"
+                ? "rounded-full bg-hub-blue px-3.5 py-2 text-xs font-medium text-white"
                 : "rounded-full border border-line bg-surface px-3.5 py-2 text-xs font-medium text-muted hover:text-ink"
             }
           >
@@ -129,7 +129,7 @@ export default async function EventsPage({
         ))}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="space-y-3">
           {events.length === 0 ? (
             <Card>

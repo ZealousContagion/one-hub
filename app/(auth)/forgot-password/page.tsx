@@ -53,7 +53,7 @@ export default async function ForgotPasswordPage({
       <p className="mt-6 text-xs text-muted">
         No email? Ask the Hub admin to reset your account from{" "}
         <span className="font-medium text-ink">Admin → People</span>.{" "}
-        <Link href="/login" className="font-medium text-hub-green hover:underline">
+        <Link href="/login" className="font-medium text-hub-blue hover:underline">
           Back to sign in
         </Link>
       </p>

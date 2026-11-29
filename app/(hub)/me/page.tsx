@@ -92,7 +92,7 @@ export default async function MePage({
         </div>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-[1.45fr_1fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
         <div className="space-y-4">
           <Card>
             <CardHeader
@@ -120,7 +120,7 @@ export default async function MePage({
                     <div className="flex items-center justify-between gap-2">
                       <Link
                         href={`/rooms/${booking.resource?.slug ?? ""}`}
-                        className="text-sm font-medium hover:text-hub-green"
+                        className="text-sm font-medium hover:text-hub-blue"
                       >
                         {booking.resource?.name ?? "Room"}
                       </Link>
@@ -172,7 +172,7 @@ export default async function MePage({
             <CardHeader
               title="Events I'm going to"
               action={
-                <Link href="/events" className="text-xs font-medium text-hub-green hover:underline">
+                <Link href="/events" className="text-xs font-medium text-hub-blue hover:underline">
                   All events
                 </Link>
               }
@@ -188,7 +188,7 @@ export default async function MePage({
                       <div className="min-w-0">
                         <Link
                           href={`/events/${row.event!.id}`}
-                          className="truncate text-sm font-medium hover:text-hub-green"
+                          className="truncate text-sm font-medium hover:text-hub-blue"
                         >
                           {row.event!.title}
                         </Link>
@@ -291,7 +291,7 @@ export default async function MePage({
               <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-muted">
                 <ShieldCheck className="h-3.5 w-3.5" /> Admin
               </p>
-              <Link href="/admin" className="mt-2 inline-block text-xs font-medium text-hub-green hover:underline">
+              <Link href="/admin" className="mt-2 inline-block text-xs font-medium text-hub-blue hover:underline">
                 Open administration →
               </Link>
             </Card>

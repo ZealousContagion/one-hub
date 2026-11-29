@@ -115,7 +115,7 @@ export default async function AssetsPage({
             name="q"
             defaultValue={query}
             placeholder="Search by name or code — “projector”, IH-AST-0001"
-            className="w-full rounded-[var(--radius-control)] border border-line bg-surface py-2.5 pl-9 pr-3 text-sm placeholder:text-muted/70 focus:border-hub-green focus:outline-none focus:ring-2 focus:ring-hub-green/20"
+            className="w-full rounded-[var(--radius-control)] border border-line bg-surface py-2.5 pl-9 pr-3 text-sm placeholder:text-muted/70 focus:border-hub-blue focus:outline-none focus:ring-2 focus:ring-hub-blue/20"
           />
         </div>
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
@@ -125,7 +125,7 @@ export default async function AssetsPage({
               href={`/assets?${new URLSearchParams({ ...(query ? { q: query } : {}), filter: f.key })}`}
               className={
                 activeFilter === f.key
-                  ? "rounded-full bg-hub-green px-3 py-2 text-xs font-medium text-white"
+                  ? "rounded-full bg-hub-blue px-3 py-2 text-xs font-medium text-white"
                   : "rounded-full border border-line bg-surface px-3 py-2 text-xs font-medium text-muted hover:text-ink"
               }
             >

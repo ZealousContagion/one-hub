@@ -13,7 +13,7 @@ export async function GET(
     width: 512,
     margin: 1,
     errorCorrectionLevel: "M",
-    color: { dark: "#0B6E4F", light: "#FFFFFF" },
+    color: { dark: "#1D4FA3", light: "#FFFFFF" },
   });
 
   return new Response(new Uint8Array(png), {

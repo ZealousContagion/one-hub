@@ -84,7 +84,7 @@ export default async function EventPage({
         }
       />
 
-      <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Card className="overflow-hidden">
           {event.poster_url && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -175,7 +175,7 @@ export default async function EventPage({
             </p>
             <Link
               href="/tv"
-              className="mt-2 inline-block text-xs font-medium text-hub-green hover:underline"
+              className="mt-2 inline-block text-xs font-medium text-hub-blue hover:underline"
             >
               Open display mode →
             </Link>

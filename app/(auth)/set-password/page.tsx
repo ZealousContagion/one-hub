@@ -67,7 +67,7 @@ export default async function SetPasswordPage({
       </form>
 
       <p className="mt-6 text-xs text-muted">
-        <Link href="/" className="font-medium text-hub-green hover:underline">
+        <Link href="/" className="font-medium text-hub-blue hover:underline">
           Skip for now
         </Link>{" "}
         — you can change it later from your profile.

@@ -139,7 +139,7 @@ export default async function AssetPage({
         </div>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div className="space-y-4">
           <Card>
             <div className="flex flex-col gap-4 p-4 sm:flex-row sm:p-5">

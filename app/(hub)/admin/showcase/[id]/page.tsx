@@ -60,7 +60,7 @@ export default async function ReviewProjectPage({
         </div>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Card>
           <CardHeader
             title="Submission"
@@ -98,7 +98,7 @@ export default async function ReviewProjectPage({
               <ul className="space-y-1 text-xs">
                 {Object.entries(project.links ?? {}).map(([label, url]) => (
                   <li key={label}>
-                    <a href={url} target="_blank" rel="noreferrer" className="text-hub-green hover:underline">
+                    <a href={url} target="_blank" rel="noreferrer" className="text-hub-blue hover:underline">
                       {label}: {url}
                     </a>
                   </li>

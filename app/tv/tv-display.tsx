@@ -288,7 +288,7 @@ export function TvDisplay() {
 
   if (error === "Display not authorised") {
     return (
-      <main className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-hub-green-dark px-6 text-center text-white">
+      <main className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-hub-blue-dark px-6 text-center text-white">
         <WifiOff className="h-10 w-10 text-hub-gold" />
         <h1 className="text-2xl font-semibold">Display not authorised</h1>
         <p className="max-w-md text-sm text-white/60">
@@ -303,7 +303,7 @@ export function TvDisplay() {
   const nextEvent = feed?.next_event;
 
   return (
-    <main className="flex min-h-dvh flex-col bg-hub-green-dark text-white">
+    <main className="flex min-h-dvh flex-col bg-hub-blue-dark text-white">
       <header className="flex items-center justify-between gap-6 px-10 py-6">
         <div className="flex items-center gap-4">
           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20">

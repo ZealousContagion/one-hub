@@ -138,7 +138,7 @@ export default async function SpacesPage({
         </div>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div className="space-y-3">
           {resources.length === 0 && (
             <Card className="p-4 text-sm text-muted">
@@ -160,7 +160,7 @@ export default async function SpacesPage({
               />
               <div className="px-4 py-4 sm:px-5">
                 <details>
-                  <summary className="cursor-pointer text-xs font-medium text-hub-green">
+                  <summary className="cursor-pointer text-xs font-medium text-hub-blue">
                     Edit details
                   </summary>
                   <div className="mt-3">

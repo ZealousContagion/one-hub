@@ -126,7 +126,7 @@ export default async function RoomsPage({
                   <div className="min-w-0">
                     <Link
                       href={`/rooms/${resource.slug}?date=${date}`}
-                      className="text-sm font-semibold text-ink hover:text-hub-green"
+                      className="text-sm font-semibold text-ink hover:text-hub-blue"
                     >
                       {resource.name}
                     </Link>
@@ -164,7 +164,7 @@ export default async function RoomsPage({
                       href={`/api/qr/room/${resource.slug}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-muted hover:border-hub-green hover:text-hub-green"
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-muted hover:border-hub-blue hover:text-hub-blue"
                       aria-label={`QR code for ${resource.name}`}
                     >
                       <QrCode className="h-3.5 w-3.5" />

@@ -10,10 +10,10 @@ type Size = "sm" | "md" | "lg";
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-hub-green text-white hover:bg-hub-green-dark active:bg-hub-green-dark disabled:bg-hub-green/50",
+    "bg-hub-blue text-white hover:bg-hub-blue-dark active:bg-hub-blue-dark disabled:bg-hub-blue/50",
   secondary:
     "border border-line bg-surface text-ink hover:bg-canvas active:bg-line/60",
-  ghost: "text-ink hover:bg-hub-green-soft",
+  ghost: "text-ink hover:bg-hub-blue-soft",
   danger: "bg-bad text-white hover:bg-bad/90",
   gold: "bg-hub-gold text-ink hover:brightness-95",
 };
@@ -113,7 +113,7 @@ const TONES: Record<Tone, string> = {
   green: "bg-ok-soft text-ok border-ok/20",
   gold: "bg-hub-gold-soft text-[#7a6112] border-hub-gold/40",
   red: "bg-bad-soft text-bad border-bad/20",
-  blue: "bg-hub-green-soft text-hub-green border-hub-green/20",
+  blue: "bg-hub-blue-soft text-hub-blue border-hub-blue/20",
 };
 
 export function Badge({
@@ -176,7 +176,7 @@ export function BookingStatusPill({ status }: { status: BookingStatus }) {
 /* ------------------------------------------------------------------ Inputs */
 
 const CONTROL =
-  "w-full rounded-[var(--radius-control)] border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-hub-green focus:outline-none focus:ring-2 focus:ring-hub-green/20 disabled:bg-canvas";
+  "w-full rounded-[var(--radius-control)] border border-line bg-surface px-3 py-2.5 text-base text-ink placeholder:text-muted/70 focus:border-hub-blue focus:outline-none focus:ring-2 focus:ring-hub-blue/20 disabled:bg-canvas sm:text-sm";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn(CONTROL, className)} {...props} />;
@@ -231,10 +231,10 @@ export function PageHeader({
   eyebrow?: string;
 }) {
   return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-      <div>
+    <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="min-w-0">
         {eyebrow && (
-          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-hub-green">
+          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-hub-blue">
             {eyebrow}
           </p>
         )}
@@ -245,7 +245,11 @@ export function PageHeader({
           <p className="mt-1 max-w-2xl text-sm text-muted">{description}</p>
         )}
       </div>
-      {action}
+      {action && (
+        <div className="w-full sm:w-auto [&>a]:w-full [&>button]:w-full sm:[&>a]:w-auto sm:[&>button]:w-auto">
+          {action}
+        </div>
+      )}
     </div>
   );
 }
@@ -328,7 +332,7 @@ export function Avatar({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-full bg-hub-green-soft text-[11px] font-semibold text-hub-green ring-1 ring-hub-green/15",
+        "inline-flex shrink-0 items-center justify-center rounded-full bg-hub-blue-soft text-[11px] font-semibold text-hub-blue ring-1 ring-hub-blue/15",
         className,
       )}
       style={{ width: size, height: size }}

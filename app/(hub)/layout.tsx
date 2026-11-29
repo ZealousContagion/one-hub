@@ -69,7 +69,7 @@ export default async function HubLayout({
         </div>
       </aside>
 
-      <div className="flex min-h-dvh flex-col">
+      <div className="flex min-h-dvh min-w-0 flex-col">
         {/* Mobile top bar */}
         <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-surface/95 px-4 py-2.5 backdrop-blur lg:hidden">
           <Link href="/" aria-label="One Hub home">
@@ -88,7 +88,7 @@ export default async function HubLayout({
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-5 sm:px-6 lg:pb-10 lg:pt-8">
+        <main className="mx-auto w-full min-w-0 max-w-6xl flex-1 px-4 pb-24 pt-5 sm:px-6 lg:pb-10 lg:pt-8">
           {children}
         </main>
 
@@ -98,7 +98,7 @@ export default async function HubLayout({
         </footer>
       </div>
 
-      <BottomNav />
+      <BottomNav role={session.profile.role} />
     </div>
   );
 }

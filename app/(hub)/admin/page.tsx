@@ -74,7 +74,7 @@ export default async function AdminPage() {
         />
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div className="space-y-4">
           <Card>
             <CardHeader
@@ -115,7 +115,7 @@ export default async function AdminPage() {
               title="Recent activity"
               subtitle="Every sensitive change is recorded"
               action={
-                <Link href="/admin/audit" className="text-xs font-medium text-hub-green hover:underline">
+                <Link href="/admin/audit" className="text-xs font-medium text-hub-blue hover:underline">
                   Full log
                 </Link>
               }
@@ -173,7 +173,7 @@ export default async function AdminPage() {
                     href={item.href}
                     className="flex items-center gap-3 px-4 py-3 hover:bg-canvas sm:px-5"
                   >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-hub-green-soft text-hub-green">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-hub-blue-soft text-hub-blue">
                       {item.icon}
                     </span>
                     <span className="min-w-0">
@@ -193,7 +193,7 @@ export default async function AdminPage() {
             <p className="mt-1 text-2xl font-semibold">
               {(visitorsRes.data ?? []).length}
             </p>
-            <Link href="/reception" className="mt-1 inline-block text-xs font-medium text-hub-green hover:underline">
+            <Link href="/reception" className="mt-1 inline-block text-xs font-medium text-hub-blue hover:underline">
               Open reception →
             </Link>
           </Card>

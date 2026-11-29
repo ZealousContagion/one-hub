@@ -209,13 +209,13 @@ export default async function HomePage({
         />
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <Card>
           <CardHeader
             title="Rooms right now"
             subtitle="Live availability across the Hub"
             action={
-              <Link href="/rooms" className="text-xs font-medium text-hub-green hover:underline">
+              <Link href="/rooms" className="text-xs font-medium text-hub-blue hover:underline">
                 Open calendar
               </Link>
             }
@@ -234,7 +234,7 @@ export default async function HomePage({
                   <div className="min-w-0">
                     <Link
                       href={`/rooms/${resource.slug}`}
-                      className="truncate text-sm font-medium text-ink hover:text-hub-green"
+                      className="truncate text-sm font-medium text-ink hover:text-hub-blue"
                     >
                       {resource.name}
                     </Link>
@@ -247,7 +247,7 @@ export default async function HomePage({
                     <Badge tone={busy ? "gold" : "green"}>{busy ? "Busy" : "Free"}</Badge>
                     <Link
                       href={`/rooms/${resource.slug}`}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-muted hover:border-hub-green hover:text-hub-green"
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-muted hover:border-hub-blue hover:text-hub-blue"
                       aria-label={`Book ${resource.name}`}
                     >
                       <ArrowRight className="h-4 w-4" />
@@ -265,7 +265,7 @@ export default async function HomePage({
               title="Next up"
               subtitle={nextEvent ? relativeFuture(nextEvent.starts_at) : "Nothing scheduled"}
               action={
-                <Link href="/events" className="text-xs font-medium text-hub-green hover:underline">
+                <Link href="/events" className="text-xs font-medium text-hub-blue hover:underline">
                   All events
                 </Link>
               }
@@ -279,7 +279,7 @@ export default async function HomePage({
                 </p>
                 <Link
                   href={`/events/${nextEvent.id}`}
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-hub-green hover:underline"
+                  className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-hub-blue hover:underline"
                 >
                   RSVP <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
@@ -293,7 +293,7 @@ export default async function HomePage({
             <CardHeader
               title="My bookings"
               action={
-                <Link href="/me" className="text-xs font-medium text-hub-green hover:underline">
+                <Link href="/me" className="text-xs font-medium text-hub-blue hover:underline">
                   View all
                 </Link>
               }
@@ -350,7 +350,7 @@ export default async function HomePage({
       {featured && (
         <Card className="mt-4 overflow-hidden">
           <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-hub-green-soft text-lg font-semibold text-hub-green">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-hub-blue-soft text-lg font-semibold text-hub-blue">
               {featured.title.slice(0, 2).toUpperCase()}
             </div>
             <div className="min-w-0 flex-1">

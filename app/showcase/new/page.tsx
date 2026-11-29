@@ -149,7 +149,7 @@ export default async function NewProjectPage({
               name="media"
               type="file"
               accept="image/png,image/jpeg,image/webp"
-              className="w-full rounded-[var(--radius-control)] border border-line bg-surface px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-hub-green-soft file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-hub-green"
+              className="w-full rounded-[var(--radius-control)] border border-line bg-surface px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-hub-blue-soft file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-hub-blue"
             />
           </Field>
 

@@ -13,7 +13,7 @@ export default function SetupPage() {
           <h1 className="text-lg font-semibold">One Hub is configured</h1>
           <p className="mt-2 text-sm text-muted">
             Supabase environment variables are present. Head to the{" "}
-            <Link href="/" className="font-medium text-hub-green underline">
+            <Link href="/" className="font-medium text-hub-blue underline">
               home page
             </Link>
             .

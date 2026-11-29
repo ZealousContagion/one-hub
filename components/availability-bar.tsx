@@ -51,7 +51,7 @@ export function AvailabilityBar({
   return (
     <div className={cn("w-full", className)}>
       <div
-        className="relative h-3 w-full overflow-hidden rounded-full bg-hub-green-soft ring-1 ring-inset ring-hub-green/10"
+        className="relative h-3 w-full overflow-hidden rounded-full bg-hub-blue-soft ring-1 ring-inset ring-hub-blue/10"
         role="img"
         aria-label={`${bookings.length} bookings between ${openHour}:00 and ${closeHour}:00`}
       >
@@ -61,10 +61,10 @@ export function AvailabilityBar({
             title={`${formatTime(block.starts_at)}–${formatTime(block.ends_at)}`}
             className={cn(
               "absolute inset-y-0 rounded-[3px]",
-              block.status === "checked_in" && "bg-hub-green",
+              block.status === "checked_in" && "bg-hub-blue",
               block.status === "booked" && "bg-hub-gold",
               block.status === "pending" && "bg-hub-gold/50",
-              block.mine && "ring-2 ring-inset ring-hub-green-dark",
+              block.mine && "ring-2 ring-inset ring-hub-blue-dark",
             )}
             style={{ left: `${block.left}%`, width: `${block.width}%` }}
           />

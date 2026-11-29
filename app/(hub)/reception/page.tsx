@@ -114,13 +114,13 @@ export default async function ReceptionPage({
         </div>
       )}
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Stat label="In office" value={inOffice} tone="green" icon={<UserCheck className="h-4 w-4" />} />
         <Stat label="Away" value={away} tone="red" icon={<Users className="h-4 w-4" />} />
         <Stat label="Visitors inside" value={visitors.length} icon={<Users className="h-4 w-4" />} />
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div className="space-y-4">
           <Card>
             <CardHeader
@@ -134,7 +134,7 @@ export default async function ReceptionPage({
                       name="q"
                       defaultValue={query.q ?? ""}
                       placeholder="Find a person"
-                      className="h-9 w-40 rounded-[var(--radius-control)] border border-line bg-surface pl-8 pr-2 text-xs focus:border-hub-green focus:outline-none"
+                      className="h-9 w-40 rounded-[var(--radius-control)] border border-line bg-surface pl-8 pr-2 text-xs focus:border-hub-blue focus:outline-none"
                     />
                   </div>
                 </form>
@@ -158,7 +158,7 @@ export default async function ReceptionPage({
                         <p className="truncate text-sm font-medium text-ink">
                           {person.full_name}
                           {person.id === profile.id && (
-                            <span className="ml-2 text-[10px] font-semibold uppercase tracking-wide text-hub-green">
+                            <span className="ml-2 text-[10px] font-semibold uppercase tracking-wide text-hub-blue">
                               you
                             </span>
                           )}

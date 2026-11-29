@@ -109,7 +109,7 @@ export default async function ProjectPage({
                       href={url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-hub-green hover:underline"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-hub-blue hover:underline"
                     >
                       <ExternalLink className="h-3.5 w-3.5" /> {label}
                     </a>
@@ -131,7 +131,7 @@ export default async function ProjectPage({
               </p>
               <Link
                 href="/showcase/new"
-                className="mt-2 inline-block text-xs font-medium text-hub-green hover:underline"
+                className="mt-2 inline-block text-xs font-medium text-hub-blue hover:underline"
               >
                 Submit an update →
               </Link>

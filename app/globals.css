@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand — fixed by the Hub brief */
-  --color-hub-green: #0b6e4f;
-  --color-hub-green-dark: #07543c;
-  --color-hub-green-soft: #e6f2ed;
-  --color-hub-gold: #c9a227;
-  --color-hub-gold-soft: #fbf3d9;
+  /* Brand — drawn from the University of Zimbabwe crest */
+  --color-hub-blue: #1d4fa3;
+  --color-hub-blue-dark: #153b78;
+  --color-hub-blue-soft: #e9eff9;
+  --color-hub-gold: #f2b632;
+  --color-hub-gold-soft: #fff3d6;
 
   /* Neutrals */
   --color-ink: #111827;
@@ -57,6 +57,14 @@
 }
 
 @layer utilities {
+  @media (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+
   .tap-target {
     min-height: 44px;
     min-width: 44px;

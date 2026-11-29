@@ -31,7 +31,7 @@ export default async function LabelsPage() {
           title="QR label sheet"
           description="Three labels per row on A4. Print, cut, stick. Scanning a label opens that item."
           action={
-            <span className="inline-flex items-center gap-2 rounded-[var(--radius-control)] bg-hub-green px-3 py-2 text-xs font-medium text-white">
+            <span className="inline-flex items-center gap-2 rounded-[var(--radius-control)] bg-hub-blue px-3 py-2 text-xs font-medium text-white">
               <Printer className="h-4 w-4" /> Use Ctrl+P
             </span>
           }
@@ -54,7 +54,7 @@ export default async function LabelsPage() {
                 className="h-24 w-24 shrink-0"
               />
               <div className="min-w-0">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-hub-green">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-hub-blue">
                   UZ Innovation Hub
                 </p>
                 <p className="mt-0.5 line-clamp-2 text-sm font-medium leading-tight text-ink">
