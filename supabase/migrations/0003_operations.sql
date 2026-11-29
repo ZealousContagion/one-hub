@@ -249,6 +249,45 @@ begin
   return v_booking;
 end $$;
 
+create or replace function public.approve_booking(p_booking_id uuid)
+returns public.bookings
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_booking public.bookings;
+begin
+  perform private.require_staff();
+
+  select * into v_booking from public.bookings where id = p_booking_id;
+  if not found then
+    raise exception 'Booking not found' using errcode = '22023';
+  end if;
+
+  if v_booking.status <> 'pending' then
+    raise exception 'Only bookings awaiting approval can be approved'
+      using errcode = '22023';
+  end if;
+
+  update public.bookings
+     set status = 'booked'
+   where id = p_booking_id
+  returning * into v_booking;
+
+  insert into public.notifications (user_id, kind, title, body, link)
+  values (
+    v_booking.user_id,
+    'booking',
+    'Booking approved',
+    v_booking.purpose || ' · ' ||
+      to_char(v_booking.starts_at at time zone 'Africa/Harare', 'Dy DD Mon HH24:MI'),
+    '/rooms'
+  );
+
+  return v_booking;
+end $$;
+
 -- Called by cron every minute. Also safe to call from a page load, which makes
 -- the 15-minute rule work even if pg_cron is not enabled on the plan.
 create or replace function public.mark_no_shows()
@@ -657,6 +696,7 @@ end $$;
 revoke execute on function public.create_booking(uuid, timestamptz, timestamptz, text, uuid) from public, anon;
 revoke execute on function public.check_in_booking(uuid) from public, anon;
 revoke execute on function public.cancel_booking(uuid, text) from public, anon;
+revoke execute on function public.approve_booking(uuid) from public, anon;
 revoke execute on function public.borrow_asset(text, uuid, timestamptz, text) from public, anon;
 revoke execute on function public.return_asset(text, text, text) from public, anon;
 revoke execute on function public.check_in_visitor(text, text, uuid, text) from public, anon;
@@ -666,6 +706,7 @@ revoke execute on function public.review_showcase_project(uuid, text, text) from
 grant execute on function public.create_booking(uuid, timestamptz, timestamptz, text, uuid) to authenticated;
 grant execute on function public.check_in_booking(uuid) to authenticated;
 grant execute on function public.cancel_booking(uuid, text) to authenticated;
+grant execute on function public.approve_booking(uuid) to authenticated;
 grant execute on function public.borrow_asset(text, uuid, timestamptz, text) to authenticated;
 grant execute on function public.return_asset(text, text, text) to authenticated;
 grant execute on function public.check_in_visitor(text, text, uuid, text) to authenticated;
