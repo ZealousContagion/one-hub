@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Alert, Button, Field, Input } from "@/components/ui/primitives";
-import { signIn } from "../actions";
+import { Alert } from "@/components/ui/primitives";
+import { LoginForm } from "./login-form";
 
 export const metadata = { title: "Sign in" };
 
@@ -24,36 +24,7 @@ export default async function LoginPage({
         </div>
       )}
 
-      <form action={signIn} className="mt-6 space-y-4">
-        <input type="hidden" name="next" value={next ?? "/"} />
-        <Field label="Email" htmlFor="email">
-          <Input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            inputMode="email"
-            placeholder="you@innovhub.uz.ac.zw"
-            required
-            autoFocus
-          />
-        </Field>
-
-        <Field label="Password" htmlFor="password">
-          <Input
-            id="password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            placeholder="••••••••••••"
-            required
-          />
-        </Field>
-
-        <Button type="submit" size="lg" className="w-full">
-          Sign in
-        </Button>
-      </form>
+      <LoginForm next={next ?? "/"} />
 
       <div className="mt-4 flex items-center justify-between text-xs">
         <Link href="/forgot-password" className="font-medium text-hub-green hover:underline">
