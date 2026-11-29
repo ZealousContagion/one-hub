@@ -20,7 +20,10 @@ export async function GET(request: Request) {
   try {
     const admin = createAdminClient();
     const { data, error } = await admin.rpc("tv_feed");
-    if (error) throw error;
+    if (error) {
+      console.error("TV feed RPC failed", { code: error.code, message: error.message });
+      throw error;
+    }
 
     return Response.json(data, {
       headers: { "Cache-Control": "no-store" },
