@@ -33,5 +33,5 @@ values (
   '{"name":"University of Zimbabwe","institution_type":"Public university","country":"Zimbabwe","timezone":"Africa/Harare"}'::jsonb
 )
 on conflict (key) do update
-set value = excluded.value,
+set value = public.settings.value || excluded.value,
     updated_at = now();
