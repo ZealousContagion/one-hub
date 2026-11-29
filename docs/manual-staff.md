@@ -38,6 +38,8 @@ Rules:
 - The database rejects overlaps, so if someone takes the slot first you will see
   *"That slot was just taken."* Pick another time.
 - If the space needs approval, the booking starts as **Awaiting approval**.
+  Staff and admins can approve it from the room page; it cannot be checked in
+  until approved.
 
 ## Check in
 
@@ -46,6 +48,7 @@ automatically.
 
 - Open the room page and press **I'm here**, or
 - Scan the QR code on the door.
+- Staff can check in on a booker's behalf from the room page.
 
 If you are running late, cancel and rebook rather than losing the room.
 

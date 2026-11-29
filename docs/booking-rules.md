@@ -74,7 +74,14 @@ past the grace period, so calling it early changes nothing. It is granted to
 - The booker can check in from the room page or by scanning the door QR.
 - Check-in is only allowed from the start time until 15 minutes after it.
 - Staff can check in on behalf of a booker.
+- A booking awaiting approval must be approved before anyone can check in.
 - Checking in twice is harmless; the function returns the existing row.
+
+## Approval
+
+Spaces marked **Needs staff approval** create bookings as **Awaiting approval**.
+Staff and admins can approve these requests from the room page. The booker is
+notified when a request is approved.
 
 ## Cancelling
 

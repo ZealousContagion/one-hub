@@ -75,6 +75,24 @@ export async function checkInBooking(formData: FormData) {
   redirect(backTo(slug, date, { checkedin: "1" }));
 }
 
+export async function approveBooking(formData: FormData) {
+  const bookingId = String(formData.get("booking_id") ?? "");
+  const slug = String(formData.get("slug") ?? "");
+  const date = String(formData.get("date") ?? "");
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("approve_booking", { p_booking_id: bookingId });
+
+  if (error) {
+    redirect(backTo(slug, date, { error: message(error) }));
+  }
+
+  revalidatePath("/rooms");
+  revalidatePath(`/rooms/${slug}`);
+  revalidatePath("/");
+  redirect(backTo(slug, date, { approved: "1" }));
+}
+
 export async function cancelBooking(formData: FormData) {
   const bookingId = String(formData.get("booking_id") ?? "");
   const slug = String(formData.get("slug") ?? "");

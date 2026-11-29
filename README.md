@@ -75,6 +75,7 @@ hand in the Supabase **SQL Editor**, in this order:
 2. `supabase/migrations/0002_rls.sql` — row level security policies
 3. `supabase/migrations/0003_operations.sql` — RPCs, grants, cron jobs
 4. `supabase/migrations/0004_storage.sql` — storage buckets and policies
+5. `supabase/migrations/0005_booking_approval_checkin.sql` — require approval before check-in
 
 Each file is idempotent enough to re-run while developing. `0001` creates the
 `bookings_no_overlap` exclusion constraint, which is what actually prevents
@@ -180,8 +181,9 @@ scripts/seed.mjs     demo data
    it).
 5. In Supabase **Authentication → URL Configuration**, add the production URL and
    `https://your-domain/auth/callback` as a redirect URL.
-6. Re-run the four migrations against the production project, then seed only if
-   you want demo data.
+6. Apply all five migrations against the production project. Seed only a
+   disposable staging project; never seed production or a project with real
+   data.
 
 ---
 

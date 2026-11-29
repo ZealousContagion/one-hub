@@ -31,7 +31,12 @@ import {
   relativeDayLabel,
 } from "@/lib/utils";
 import type { Booking, Resource } from "@/lib/types";
-import { cancelBooking, checkInBooking, createBooking } from "../actions";
+import {
+  approveBooking,
+  cancelBooking,
+  checkInBooking,
+  createBooking,
+} from "../actions";
 
 export const dynamic = "force-dynamic";
 
@@ -77,6 +82,7 @@ export default async function RoomPage({
     date?: string;
     error?: string;
     booked?: string;
+    approved?: string;
     checkedin?: string;
     cancelled?: string;
   }>;
@@ -156,8 +162,20 @@ export default async function RoomPage({
       )}
       {query.booked && (
         <div className="mb-4">
-          <Alert tone="green" title="Booked">
-            The slot is yours. Check in within 15 minutes of the start time.
+          <Alert
+            tone={resource.requires_approval ? "gold" : "green"}
+            title={resource.requires_approval ? "Request sent" : "Booked"}
+          >
+            {resource.requires_approval
+              ? "Your request is waiting for staff approval."
+              : "The slot is yours. Check in within 15 minutes of the start time."}
+          </Alert>
+        </div>
+      )}
+      {query.approved && (
+        <div className="mb-4">
+          <Alert tone="green" title="Booking approved">
+            The booker has been notified.
           </Alert>
         </div>
       )}
@@ -216,10 +234,11 @@ export default async function RoomPage({
                   {bookings.map((booking) => {
                     const mine = booking.user_id === profile.id;
                     const canCheckIn =
-                      mine &&
-                      ["booked", "pending"].includes(booking.status) &&
+                      (mine || isStaff) &&
+                      booking.status === "booked" &&
                       now >= new Date(booking.starts_at) &&
                       now <= new Date(booking.ends_at);
+                    const canApprove = isStaff && booking.status === "pending";
                     const canCancel = (mine || isStaff) && ["booked", "pending"].includes(booking.status);
 
                     return (
@@ -242,8 +261,18 @@ export default async function RoomPage({
                           {booking.booker?.full_name ? ` · ${booking.booker.full_name}` : ""}
                         </p>
 
-                        {(canCheckIn || canCancel) && (
+                        {(canApprove || canCheckIn || canCancel) && (
                           <div className="mt-2 flex flex-wrap gap-1.5">
+                            {canApprove && (
+                              <form action={approveBooking}>
+                                <input type="hidden" name="booking_id" value={booking.id} />
+                                <input type="hidden" name="slug" value={resource.slug} />
+                                <input type="hidden" name="date" value={date} />
+                                <SubmitButton size="sm" pendingLabel="Approving…">
+                                  Approve
+                                </SubmitButton>
+                              </form>
+                            )}
                             {canCheckIn && (
                               <form action={checkInBooking}>
                                 <input type="hidden" name="booking_id" value={booking.id} />
