@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand — fixed by the Hub brief */
+  --color-hub-green: #0b6e4f;
+  --color-hub-green-dark: #07543c;
+  --color-hub-green-soft: #e6f2ed;
+  --color-hub-gold: #c9a227;
+  --color-hub-gold-soft: #fbf3d9;
+
+  /* Neutrals */
+  --color-ink: #111827;
+  --color-muted: #6b7280;
+  --color-line: #e5e7eb;
+  --color-canvas: #f7f8f7;
+  --color-surface: #ffffff;
+
+  /* Semantic status */
+  --color-ok: #15803d;
+  --color-ok-soft: #e8f5ec;
+  --color-warn: #b45309;
+  --color-warn-soft: #fdf1e3;
+  --color-bad: #b91c1c;
+  --color-bad-soft: #fdeaea;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-hub-gold);
+    outline-offset: 2px;
+  }
+
+  /* Native controls inherit the brand rather than the OS default. */
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+}
+
+@layer utilities {
+  .tap-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Printable QR label sheets */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .label-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8mm;
+  }
+  .label-card {
+    break-inside: avoid;
+    border: 1px solid #999 !important;
+    box-shadow: none !important;
+  }
+}
