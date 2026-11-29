@@ -8,6 +8,7 @@ const PUBLIC_PREFIXES = [
   "/forgot-password",
   "/reset-password",
   "/set-password",
+  "/auth",
   "/showcase",
   "/tv",
   "/setup",
