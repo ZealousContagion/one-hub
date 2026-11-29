@@ -73,7 +73,6 @@ async function ensureUser({ email, full_name, role, phone }) {
 
 async function wipe() {
   const tables = [
-    "notifications",
     "event_rsvps",
     "bookings",
     "loans",
@@ -88,11 +87,14 @@ async function wipe() {
   ];
 
   for (const table of tables) {
-    const { error } = await db.from(table).delete().not("id", "is", null);
+    const key = table === "staff_status"
+      ? "user_id"
+      : table === "event_rsvps"
+        ? "event_id"
+        : "id";
+    const { error } = await db.from(table).delete().not(key, "is", null);
     if (error) {
-      // staff_status is keyed by user_id, not id.
-      const retry = await db.from(table).delete().not("user_id", "is", null);
-      if (retry.error) throw new Error(`Could not clear ${table}: ${error.message}`);
+      throw new Error(`Could not clear ${table}: ${error.message}`);
     }
   }
 }
@@ -318,6 +320,7 @@ async function main() {
       borrower_user_id: tapiwa,
       issued_by: rudo,
       due_at: at(2, "17:00"),
+      time_out: at(-1, "09:00"),
       condition_out: "Good, with case",
       status: "open",
     },
@@ -326,6 +329,7 @@ async function main() {
       borrower_user_id: students["Farai Mutasa"],
       issued_by: rudo,
       due_at: at(-3, "17:00"),
+      time_out: at(-8, "10:30"),
       condition_out: "Good",
       status: "overdue",
     },
@@ -334,6 +338,7 @@ async function main() {
       borrower_user_id: students["Simba Chari"],
       issued_by: nyasha,
       due_at: at(5, "17:00"),
+      time_out: at(-1, "13:15"),
       condition_out: "Sealed box",
       status: "open",
     },
@@ -676,6 +681,7 @@ async function main() {
   const { error: projectError } = await db.from("showcase_projects").insert(
     projects.map((project) => ({
       ...project,
+      featured: project.featured ?? false,
       reviewed_by: project.status === "pending" ? null : admin,
       reviewed_at: project.status === "pending" ? null : minutesFromNow(-60 * 24 * 3),
       rejection_reason:
