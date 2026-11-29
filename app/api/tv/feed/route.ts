@@ -28,7 +28,10 @@ export async function GET(request: Request) {
     return Response.json(data, {
       headers: { "Cache-Control": "no-store" },
     });
-  } catch {
+  } catch (error) {
+    console.error("TV feed unavailable", {
+      message: error instanceof Error ? error.message : String(error),
+    });
     return Response.json({ error: "Feed unavailable" }, { status: 503 });
   }
 }
