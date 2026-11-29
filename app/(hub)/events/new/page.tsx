@@ -74,6 +74,26 @@ export default async function NewEventPage({
             </Field>
           </div>
 
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field label="Department / faculty" htmlFor="department">
+              <Input
+                id="department"
+                name="department"
+                placeholder="Faculty of Science and Engineering"
+              />
+            </Field>
+            <Field label="Audience" htmlFor="audience">
+              <Select id="audience" name="audience" defaultValue="University community">
+                <option>University community</option>
+                <option>Students</option>
+                <option>Staff</option>
+                <option>Faculty</option>
+                <option>Public</option>
+                <option>Invited guests</option>
+              </Select>
+            </Field>
+          </div>
+
           <div className="grid grid-cols-2 gap-3">
             <Field label="Venue" htmlFor="venue">
               <Input id="venue" name="venue" placeholder="Maker Lab" />

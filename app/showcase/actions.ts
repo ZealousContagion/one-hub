@@ -19,6 +19,9 @@ export async function submitProject(formData: FormData) {
   const year = Number(formData.get("year") ?? new Date().getFullYear());
   const repo = String(formData.get("repo") ?? "").trim();
   const demo = String(formData.get("demo") ?? "").trim();
+  const department = String(formData.get("department") ?? "").trim();
+  const supervisor = String(formData.get("supervisor") ?? "").trim();
+  const academicTrack = String(formData.get("academic_track") ?? "").trim();
 
   if (title.length < 3) fail("Give the project a title");
   if (team.length < 2) fail("Name the team");
@@ -52,6 +55,9 @@ export async function submitProject(formData: FormData) {
     year: Number.isFinite(year) ? year : new Date().getFullYear(),
     media_url: upload?.ok ? upload.url : null,
     links,
+    department: department || null,
+    supervisor_name: supervisor || null,
+    academic_track: academicTrack || null,
     owner_id: user.id,
     status: "pending",
   });

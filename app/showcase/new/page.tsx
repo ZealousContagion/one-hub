@@ -84,6 +84,25 @@ export default async function NewProjectPage({
             </Select>
           </Field>
 
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field label="Department / faculty" htmlFor="department">
+              <Input id="department" name="department" placeholder="Department of Computer Science" />
+            </Field>
+            <Field label="Academic track" htmlFor="academic_track">
+              <Select id="academic_track" name="academic_track" defaultValue="Final year project">
+                <option>Final year project</option>
+                <option>Research project</option>
+                <option>Innovation challenge</option>
+                <option>Student society</option>
+                <option>Staff-led project</option>
+              </Select>
+            </Field>
+          </div>
+
+          <Field label="Academic supervisor" htmlFor="supervisor" hint="Optional">
+            <Input id="supervisor" name="supervisor" placeholder="Dr./Prof. name" />
+          </Field>
+
           <Field
             label="One-paragraph summary"
             htmlFor="summary"

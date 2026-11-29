@@ -79,6 +79,19 @@ export default async function NewAssetPage({
             <Input id="serial_no" name="serial_no" placeholder="V11HXXXXXX" />
           </Field>
 
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field label="Owning department" htmlFor="department">
+              <Input id="department" name="department" placeholder="Innovation Hub" />
+            </Field>
+            <Field label="Inventory location" htmlFor="inventory_location">
+              <Input id="inventory_location" name="inventory_location" placeholder="Maker Lab cabinet" />
+            </Field>
+          </div>
+
+          <Field label="Funding source" htmlFor="funding_source" hint="Optional">
+            <Input id="funding_source" name="funding_source" placeholder="University grant / research project" />
+          </Field>
+
           <Field label="Photo" htmlFor="photo" hint="PNG, JPEG or WebP up to 5 MB">
             <input
               id="photo"

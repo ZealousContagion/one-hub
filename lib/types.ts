@@ -21,6 +21,10 @@ export interface Profile {
   phone: string | null;
   avatar_url: string | null;
   is_blocked: boolean;
+  department: string | null;
+  student_number: string | null;
+  staff_number: string | null;
+  academic_year: number | null;
   created_at: string;
 }
 

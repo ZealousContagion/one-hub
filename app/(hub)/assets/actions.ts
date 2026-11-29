@@ -71,6 +71,9 @@ export async function createAsset(formData: FormData) {
   const name = String(formData.get("name") ?? "").trim();
   const categoryId = String(formData.get("category_id") ?? "");
   const serial = String(formData.get("serial_no") ?? "").trim();
+  const department = String(formData.get("department") ?? "").trim();
+  const inventoryLocation = String(formData.get("inventory_location") ?? "").trim();
+  const fundingSource = String(formData.get("funding_source") ?? "").trim();
 
   const supabase = await createClient();
   const {
@@ -108,6 +111,9 @@ export async function createAsset(formData: FormData) {
     name,
     category_id: categoryId || null,
     serial_no: serial || null,
+    department: department || null,
+    inventory_location: inventoryLocation || null,
+    funding_source: fundingSource || null,
     photo_url: upload?.ok ? upload.url : null,
   });
 
