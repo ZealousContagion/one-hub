@@ -1,4 +1,4 @@
-import { createAdminClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/server";
 import { authorizeTvKey, TV_COOKIE } from "@/lib/tv-auth";
 
 export const dynamic = "force-dynamic";
@@ -18,8 +18,8 @@ export async function GET(request: Request) {
   }
 
   try {
-    const admin = createAdminClient();
-    const { data, error } = await admin.rpc("tv_feed");
+    const supabase = await createClient();
+    const { data, error } = await supabase.rpc("tv_feed");
     if (error) {
       console.error("TV feed RPC failed", { code: error.code, message: error.message });
       throw error;
