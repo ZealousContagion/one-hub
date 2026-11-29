@@ -74,7 +74,11 @@ Set `SUPABASE_DB_PROJECT_REF` and `SUPABASE_DB_URL` in `.env.local` from the
 staging project's **Connect** dialog. Use the direct connection or session
 pooler connection string and URL-encode the database password. The migration
 runner verifies that the connection points to the configured project reference
-and uses TLS with certificate verification.
+and uses TLS with certificate verification. If Node reports an untrusted
+certificate chain, download the project's root certificate from **Project
+Settings → Database → SSL Configuration**, set `SUPABASE_DB_CA_CERT` to its
+local file path, and retry. The runner continues to verify the server
+certificate; do not disable certificate verification.
 
 Apply the migrations in order with:
 

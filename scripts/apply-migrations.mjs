@@ -6,6 +6,7 @@ import pg from "pg";
 const { Client } = pg;
 const expectedProjectRef = process.env.SUPABASE_DB_PROJECT_REF;
 const rawConnectionString = process.env.SUPABASE_DB_URL;
+const caCertificatePath = process.env.SUPABASE_DB_CA_CERT;
 
 if (!expectedProjectRef || !rawConnectionString) {
   throw new Error(
@@ -45,6 +46,20 @@ for (const option of ["sslmode", "sslcert", "sslkey", "sslrootcert"]) {
   connectionUrl.searchParams.delete(option);
 }
 
+let ssl = { rejectUnauthorized: true };
+if (caCertificatePath) {
+  try {
+    ssl = {
+      ca: await readFile(caCertificatePath),
+      rejectUnauthorized: true,
+    };
+  } catch (error) {
+    throw new Error(
+      `Could not read the certificate at SUPABASE_DB_CA_CERT: ${error.message}`,
+    );
+  }
+}
+
 const migrationDirectory = join(
   dirname(fileURLToPath(import.meta.url)),
   "..",
@@ -61,7 +76,7 @@ if (migrationFiles.length === 0) {
 
 const client = new Client({
   connectionString: connectionUrl.toString(),
-  ssl: { rejectUnauthorized: true },
+  ssl,
   application_name: "one-hub-migrations",
 });
 
