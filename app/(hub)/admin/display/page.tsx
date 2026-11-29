@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, MonitorPlay, ShieldAlert } from "lucide-react";
+import { headers } from "next/headers";
 import { requireAdmin } from "@/lib/auth";
-import { APP_URL } from "@/lib/env";
 import { Alert, Card, CardHeader, PageHeader } from "@/components/ui/primitives";
 
 export const dynamic = "force-dynamic";
@@ -10,7 +10,11 @@ export const metadata = { title: "Hub TV" };
 export default async function DisplayPage() {
   await requireAdmin();
   const token = process.env.TV_DEVICE_TOKEN;
-  const url = token ? `${APP_URL}/tv/access?key=${encodeURIComponent(token)}` : null;
+  const requestHeaders = await headers();
+  const protocol = requestHeaders.get("x-forwarded-proto") ?? "https";
+  const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
+  const origin = host ? `${protocol}://${host}` : "https://one-hub-sigma.vercel.app";
+  const url = token ? `${origin}/tv/access?key=${encodeURIComponent(token)}` : null;
 
   return (
     <div>
