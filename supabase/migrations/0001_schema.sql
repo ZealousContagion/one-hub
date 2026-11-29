@@ -397,6 +397,11 @@ begin
 end $$;
 
 -- ------------------------------------------------------- new auth user ------
+-- Metadata is client-controlled, so it is never trusted for privilege: every
+-- new account starts as a student. An admin who needs a different role writes
+-- it from the service-role context immediately afterwards (see
+-- app/(hub)/admin/actions.ts). This means a self-signup, even with a forged
+-- `role: admin` in user_metadata, cannot escalate.
 create or replace function private.handle_new_user()
 returns trigger
 language plpgsql
@@ -404,22 +409,21 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_role public.user_role;
   v_name text;
 begin
-  v_role := case
-    when new.raw_user_meta_data ->> 'role' in ('admin', 'staff', 'student', 'visitor')
-      then (new.raw_user_meta_data ->> 'role')::public.user_role
-    else 'student'::public.user_role
-  end;
-
   v_name := coalesce(
     nullif(btrim(new.raw_user_meta_data ->> 'full_name'), ''),
     split_part(new.email, '@', 1)
   );
 
   insert into public.profiles (id, full_name, email, role, phone)
-  values (new.id, v_name, new.email, v_role, new.raw_user_meta_data ->> 'phone')
+  values (
+    new.id,
+    v_name,
+    new.email,
+    'student'::public.user_role,
+    new.raw_user_meta_data ->> 'phone'
+  )
   on conflict (id) do nothing;
 
   return new;
@@ -439,7 +443,24 @@ language plpgsql
 security definer
 set search_path = ''
 as $$
+declare
+  v_claims_role text := nullif(current_setting('request.jwt.claim.role', true), '');
 begin
+  -- Service-role requests (admin account creation, seed script) go through
+  -- PostgREST with a service_role claim and have no auth.uid(). They are
+  -- trusted, because only the server holds that key.
+  if v_claims_role is null then
+    begin
+      v_claims_role := nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role';
+    exception when others then
+      v_claims_role := null;
+    end;
+  end if;
+
+  if v_claims_role = 'service_role' then
+    return new;
+  end if;
+
   if private.is_admin() then
     return new;
   end if;

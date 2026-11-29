@@ -2,12 +2,23 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
-import { createAdminClient } from "@/lib/supabase/server";
+import { createAdminClient, createClient } from "@/lib/supabase/server";
 import { slugify } from "@/lib/utils";
 
-function fail(path: string, message: string) {
+function fail(path: string, message: string): never {
   redirect(`${path}?error=${encodeURIComponent(message)}`);
+}
+
+/** Resolves the service-role client or stops with a clear message. */
+function serviceClient() {
+  try {
+    return createAdminClient();
+  } catch {
+    return fail(
+      "/admin/people",
+      "Set SUPABASE_SERVICE_ROLE_KEY to manage accounts",
+    );
+  }
 }
 
 export async function createUser(formData: FormData) {
@@ -21,18 +32,25 @@ export async function createUser(formData: FormData) {
   if (password.length < 12) fail("/admin/people", "The initial password needs 12+ characters");
   if (!["admin", "staff", "student", "visitor"].includes(role)) fail("/admin/people", "Pick a role");
 
-  try {
-    const admin = createAdminClient();
-    const { error } = await admin.auth.admin.createUser({
-      email,
-      password,
-      email_confirm: true,
-      user_metadata: { full_name: fullName, role },
-    });
+  const admin = serviceClient();
+  const { data, error } = await admin.auth.admin.createUser({
+    email,
+    password,
+    email_confirm: true,
+    user_metadata: { full_name: fullName },
+  });
 
-    if (error) fail("/admin/people", error.message);
-  } catch {
-    fail("/admin/people", "Set SUPABASE_SERVICE_ROLE_KEY to create accounts");
+  if (error) fail("/admin/people", error.message);
+
+  // The signup trigger always creates a student profile, because auth metadata
+  // is client-controlled. The trusted role is written here, with the service
+  // role, only after the account exists.
+  if (data.user && role !== "student") {
+    const { error: roleError } = await admin
+      .from("profiles")
+      .update({ role })
+      .eq("id", data.user.id);
+    if (roleError) fail("/admin/people", roleError.message);
   }
 
   revalidatePath("/admin/people");
@@ -73,13 +91,9 @@ export async function resetUserPassword(formData: FormData) {
 
   if (password.length < 12) fail("/admin/people", "Use at least 12 characters");
 
-  try {
-    const admin = createAdminClient();
-    const { error } = await admin.auth.admin.updateUserById(userId, { password });
-    if (error) fail("/admin/people", error.message);
-  } catch {
-    fail("/admin/people", "Set SUPABASE_SERVICE_ROLE_KEY to reset passwords");
-  }
+  const admin = serviceClient();
+  const { error } = await admin.auth.admin.updateUserById(userId, { password });
+  if (error) fail("/admin/people", error.message);
 
   revalidatePath("/admin/people");
   redirect("/admin/people?reset=1");

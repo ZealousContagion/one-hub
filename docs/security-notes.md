@@ -10,7 +10,13 @@ and a database that checks every request.
   hash; Supabase stores bcrypt hashes and issues short-lived JWTs.
 - **No self-registration.** Accounts are created by an admin from
   **Admin → People**. This matches how the Hub actually onboards people and
-  keeps the user list clean.
+  keeps the user list clean. Supabase email signups should also be disabled in
+  the dashboard.
+- **Signup metadata is never trusted for privilege.** The `handle_new_user`
+  trigger always creates a `student` profile, ignoring any `role` in
+  `user_metadata`, because that field is client-controlled. When an admin picks
+  a different role, the server action writes it with the service role after the
+  account exists. A forged signup therefore cannot produce an admin.
 - **Password reset** uses Supabase email links. The response is always the same
   whether or not the address exists, so the form cannot be used to enumerate
   accounts.

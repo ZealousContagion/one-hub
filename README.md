@@ -33,7 +33,11 @@ Public routes (no login): `/showcase`, `/showcase/[id]`, `/tv`, `/login`,
 
 1. Go to [supabase.com](https://supabase.com) → **New project**.
 2. Pick the region closest to Zimbabwe (e.g. `eu-central-1`).
-3. Wait for provisioning, then open **Project Settings → API**.
+3. In **Authentication → Providers → Email**, turn **Enable sign ups** off. One Hub
+   creates every account from **Admin → People**, so public signup is not needed
+   (the database also refuses to grant a role from signup metadata, but removing
+   the surface entirely is better).
+4. Wait for provisioning, then open **Project Settings → API**.
 
 ### 2. Configure the environment
 
