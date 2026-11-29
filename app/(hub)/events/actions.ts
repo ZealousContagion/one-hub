@@ -20,6 +20,7 @@ export async function createEvent(formData: FormData) {
   const description = String(formData.get("description") ?? "").trim();
   const department = String(formData.get("department") ?? "").trim();
   const audience = String(formData.get("audience") ?? "").trim();
+  const isAcademic = formData.get("is_academic") === "on";
 
   if (title.length < 3) fail("/events/new", "Give the event a title");
   if (!date || !start || !end) fail("/events/new", "Set a date and both times");
@@ -57,6 +58,7 @@ export async function createEvent(formData: FormData) {
     category: category || null,
     department: department || null,
     audience: audience || null,
+    is_academic: isAcademic,
     poster_url: upload?.ok ? upload.url : null,
     created_by: user.id,
   });

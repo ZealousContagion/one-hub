@@ -13,10 +13,33 @@ import { createClient } from "@supabase/supabase-js";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const allowDemoSeed = process.env.ALLOW_DEMO_SEED === "true";
+const allowedProjectRef = process.env.SEED_ALLOWED_PROJECT_REF;
 
 if (!url || !serviceKey) {
   console.error(
     "\nMissing environment variables.\nRun with: node --env-file=.env.local scripts/seed.mjs\n",
+  );
+  process.exit(1);
+}
+
+if (!allowDemoSeed || !allowedProjectRef) {
+  console.error(
+    "\nRefusing to seed: set ALLOW_DEMO_SEED=true and SEED_ALLOWED_PROJECT_REF to the disposable staging project ref.",
+  );
+  process.exit(1);
+}
+
+let seedProjectRef;
+try {
+  seedProjectRef = new URL(url).hostname.split(".")[0];
+} catch {
+  console.error("\nInvalid NEXT_PUBLIC_SUPABASE_URL.");
+  process.exit(1);
+}
+if (seedProjectRef !== allowedProjectRef) {
+  console.error(
+    `\nRefusing to seed: ${url} does not match allowed staging project ref ${allowedProjectRef}.`,
   );
   process.exit(1);
 }
