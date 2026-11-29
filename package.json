@@ -9,7 +9,7 @@
     "lint": "eslint",
     "seed": "node --env-file=.env.local scripts/seed.mjs",
     "typecheck": "tsc --noEmit",
-    "db:apply": "echo Run supabase/migrations/*.sql in the Supabase SQL editor in order"
+    "db:apply": "node --env-file=.env.local scripts/apply-migrations.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -29,6 +29,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "pg": "^8.16.3",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

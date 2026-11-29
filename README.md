@@ -52,6 +52,8 @@ Copy-Item .env.example .env.local
 NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
 SUPABASE_SERVICE_ROLE_KEY=eyJ...
+SUPABASE_DB_PROJECT_REF=your-project-ref
+SUPABASE_DB_URL=<connection string from the Supabase Connect dialog>
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 TV_DEVICE_TOKEN=<long random string>
 TZ=Africa/Harare
@@ -68,14 +70,26 @@ node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"
 
 ### 3. Apply the database schema
 
-There is no local Postgres or Supabase CLI on this machine, so run the files by
-hand in the Supabase **SQL Editor**, in this order:
+Set `SUPABASE_DB_PROJECT_REF` and `SUPABASE_DB_URL` in `.env.local` from the
+staging project's **Connect** dialog. Use the direct connection or session
+pooler connection string and URL-encode the database password. The migration
+runner verifies that the connection points to the configured project reference
+and uses TLS with certificate verification.
 
-1. `supabase/migrations/0001_schema.sql` — tables, enums, constraints, triggers
-2. `supabase/migrations/0002_rls.sql` — row level security policies
-3. `supabase/migrations/0003_operations.sql` — RPCs, grants, cron jobs
-4. `supabase/migrations/0004_storage.sql` — storage buckets and policies
-5. `supabase/migrations/0005_booking_approval_checkin.sql` — require approval before check-in
+Apply the migrations in order with:
+
+```powershell
+npm run db:apply
+```
+
+The runner applies each SQL file in `supabase/migrations/` in order and stops
+on the first error. It never prints the connection string. The files are:
+
+1. `0001_schema.sql` — tables, enums, constraints, triggers
+2. `0002_rls.sql` — row level security policies
+3. `0003_operations.sql` — RPCs, grants, cron jobs
+4. `0004_storage.sql` — storage buckets and policies
+5. `0005_booking_approval_checkin.sql` — require approval before check-in
 
 Each file is idempotent enough to re-run while developing. `0001` creates the
 `bookings_no_overlap` exclusion constraint, which is what actually prevents
@@ -126,7 +140,7 @@ Open <http://localhost:3000>. With no environment file the app redirects to
 | `npm run lint` | ESLint |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run seed` | Load demo accounts and data |
-| `npm run db:apply` | Reminder of the manual migration order |
+| `npm run db:apply` | Apply SQL migrations to the configured Supabase project |
 
 ---
 
