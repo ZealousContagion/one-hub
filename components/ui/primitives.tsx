@@ -234,7 +234,8 @@ export function PageHeader({
     <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
         {eyebrow && (
-          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-hub-blue">
+          <p className="mb-1 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-hub-blue">
+            <span aria-hidden className="h-[2px] w-4 rounded-full bg-hub-gold" />
             {eyebrow}
           </p>
         )}

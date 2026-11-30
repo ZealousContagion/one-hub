@@ -76,7 +76,7 @@ export function SidebarNav({ role }: { role: UserRole }) {
             className={cn(
               "flex items-center gap-3 rounded-[var(--radius-control)] px-3 py-2.5 text-sm font-medium transition-colors",
               active
-                ? "bg-hub-blue text-white"
+                ? "bg-hub-blue text-white [&>svg]:text-hub-gold"
                 : "text-ink/80 hover:bg-hub-blue-soft hover:text-hub-blue",
             )}
           >
@@ -121,10 +121,16 @@ export function BottomNav({ role }: { role: UserRole }) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-medium",
+                  "relative flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-medium",
                   active ? "text-hub-blue" : "text-muted",
                 )}
               >
+                {active && (
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-3 top-0 h-0.5 rounded-full bg-hub-gold"
+                  />
+                )}
                 <Icon className="h-5 w-5" strokeWidth={active ? 2.3 : 1.9} />
                 {item.label}
               </Link>
@@ -136,10 +142,16 @@ export function BottomNav({ role }: { role: UserRole }) {
             <summary
               aria-label="More navigation options"
               className={cn(
-                "flex min-h-[56px] list-none cursor-pointer flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-medium",
+                "relative flex min-h-[56px] list-none cursor-pointer flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-medium",
                 moreActive ? "text-hub-blue" : "text-muted",
               )}
             >
+              {moreActive && (
+                <span
+                  aria-hidden
+                  className="absolute inset-x-3 top-0 h-0.5 rounded-full bg-hub-gold"
+                />
+              )}
               <Ellipsis className="h-5 w-5" />
               More
             </summary>
