@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "@/components/logo";
+import { HubMark } from "@/components/logo";
 
 export default function AuthLayout({
   children,
@@ -21,7 +21,7 @@ export default function AuthLayout({
 
         <div className="relative flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20">
-            <Logo className="h-7 w-7" />
+            <HubMark className="h-7 w-7" />
           </span>
           <div>
             <p className="text-sm font-semibold tracking-tight">One Hub</p>
@@ -66,7 +66,7 @@ export default function AuthLayout({
         <div className="mx-auto w-full max-w-sm">
           <div className="mb-8 flex items-center justify-between lg:hidden">
             <Link href="/" className="flex items-center gap-2.5">
-              <Logo />
+              <HubMark />
               <span className="text-sm font-semibold">One Hub</span>
             </Link>
             <span className="text-[11px] text-muted">UZ Innovation Hub</span>

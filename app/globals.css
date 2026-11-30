@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand — drawn from the University of Zimbabwe crest */
-  --color-hub-blue: #1d4fa3;
-  --color-hub-blue-dark: #153b78;
-  --color-hub-blue-soft: #e9eff9;
-  --color-hub-gold: #f2b632;
-  --color-hub-gold-soft: #fff3d6;
+  /* Hub brand */
+  --color-hub-blue: #102a43;
+  --color-hub-blue-dark: #071b2e;
+  --color-hub-blue-soft: #eaf0f6;
+  --color-hub-gold: #c9a227;
+  --color-hub-gold-soft: #fbf6e6;
 
   /* Neutrals */
   --color-ink: #111827;
